@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Kipi Factory - Sign-in code</title><style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}h1{color:#b5432a}a{color:#b5432a}</style>
+<style>#code{font-size:1.4em;font-family:monospace;word-break:break-all;background:#f4efe8;padding:14px;border-radius:8px}button{font-size:1.1em;padding:10px 18px;margin-top:12px;cursor:pointer}</style></head>
+<body>
+<h1>TikTok sign-in</h1>
+<div id="ok" hidden>
+<p>Copy this code and send it to the bot in Telegram: <code>/tiktok_code &lt;code&gt;</code></p>
+<div id="code"></div>
+<button id="copy" type="button">Copy</button> <span id="done" role="status"></span>
+<p id="st"></p>
+</div>
+<p id="err" hidden></p>
+<p>Nothing on this page is sent anywhere.</p>
+<script>
+var q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error");
+if (err || !code) {
+  var e = document.getElementById("err"); e.hidden = false;
+  e.textContent = err ? "Sign-in failed: " + err + (q.get("error_description") ? " - " + q.get("error_description") : "") : "No code in this link.";
+} else {
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = code;
+  if (q.get("state")) document.getElementById("st").textContent = "state: " + q.get("state");
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText("/tiktok_code " + code).then(function () { document.getElementById("done").textContent = "Copied"; });
+  };
+}
+</script>
+</body></html>
